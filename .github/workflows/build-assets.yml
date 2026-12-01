@@ -1,0 +1,42 @@
+name: build-assets
+on:
+  push:
+    paths:
+      - '.github/workflows/build-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site assets
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils ffmpeg
+          D="https://drive.google.com/uc?export=download&id="
+          curl -fsSL -o /tmp/v.mp4 "${D}1_YnQWB15MMwPuPDl697ApQVs0KbFuAaY"
+          curl -fsSL -o /tmp/d.pdf "${D}1PHqcphiAgvRfw9d7UPYumo8rQFh3X9bc"
+          curl -fsSL -o /tmp/p.pptx "${D}1uW4VL7g7MLYMt6zTQXwETdTatTIm_sDR"
+          test "$(stat -c%s /tmp/v.mp4)" -eq 4646046
+          test "$(stat -c%s /tmp/d.pdf)" -eq 564640
+          test "$(stat -c%s /tmp/p.pptx)" -eq 120659
+          mkdir -p assets/slides
+          ffmpeg -v error -y -i /tmp/v.mp4 -c copy -movflags +faststart assets/explainer.mp4
+          ffmpeg -v error -y -ss 6 -i /tmp/v.mp4 -frames:v 1 -vf scale=1280:720 -q:v 3 assets/poster.jpg
+          pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1280 -scale-to-y 720 /tmp/d.pdf assets/slides/s
+          cp /tmp/d.pdf assets/water-treatment.pdf
+          cp /tmp/p.pptx assets/water-treatment.pptx
+          test "$(ls assets/slides | wc -l)" -eq 12
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets
+          git commit -m "Add self-hosted video, slides and files" || echo "nothing to commit"
+          git push
+      - name: Trigger Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
