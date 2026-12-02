@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head>
+<!-- cache-bust 20261202b --><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الكيمياء الخضراء: تنقية المياه</title>
 <meta name="description" content="مشروع الكيمياء الخضراء: تنقية المياه بطرق أكثر أماناً واستدامة. فيديو توضيحي وعرض تقديمي.">
@@ -91,11 +92,11 @@ footer{text-align:center;color:#9fd3bd;padding:28px 20px 40px;border-top:1px sol
 <main>
 <section><h2>الفيديو التوضيحي</h2><p class="sub">شاهد الفكرة</p>
 <div class="pl" id="pl" tabindex="0" aria-label="مشغل الفيديو">
-<video id="v" disableremoteplayback preload="metadata" playsinline webkit-playsinline poster="assets/poster.jpg" src="assets/explainer.mp4"></video>
+<video id="v" disableremoteplayback preload="metadata" playsinline webkit-playsinline poster="assets/poster.jpg?v=20261202b" src="assets/explainer.mp4?v=20261202b"></video>
 <div class="spin"></div>
 <button class="big" id="big" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
 <div class="flash fb" id="fb">-10s</div><div class="flash ff" id="ff">+10s</div>
-<div class="err" id="err"><div>تعذر تشغيل الفيديو هنا.<br><a href="assets/explainer.mp4" download>حمّل الفيديو</a></div></div>
+<div class="err" id="err"><div>تعذر تشغيل الفيديو هنا.<br><a href="assets/explainer.mp4?v=20261202b" download>حمّل الفيديو</a></div></div>
 <div class="menu" id="menu"></div>
 <div class="bar" id="bar">
 <div class="seek" id="seek"><div class="track"><div class="buf" id="buf"></div><div class="prog" id="prog"></div><div class="knob" id="knob"></div></div><div class="tip" id="tip">0:00</div></div>
@@ -109,16 +110,16 @@ footer{text-align:center;color:#9fd3bd;padding:28px 20px 40px;border-top:1px sol
 </div></div></div></section>
 
 <section><h2>العرض التقديمي</h2><p class="sub">تصفح الشرائح الاثنتي عشرة كاملة.</p>
-<div class="sl" id="sl"><img id="si" alt="الشريحة 1" src="assets/slides/s-01.jpg" decoding="async">
+<div class="sl" id="sl"><img id="si" alt="الشريحة 1" src="assets/slides/s-01.jpg?v=20261202b" decoding="async">
 <button class="nv l" id="pv" aria-label="السابقة"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
 <button class="nv r" id="nx" aria-label="التالية"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button></div>
 <div class="ctr"><span id="sc">1 / 12</span></div>
 <div class="thumbs" id="th"></div></section>
 
 <section><h2>ملفات المشروع</h2><p class="sub">افتح الملفات أو حمّلها.</p><div class="files">
-<a class="file" href="assets/water-treatment.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><strong>العرض التقديمي (PDF)</strong><small>12 شريحة</small></span></a>
-<a class="file" href="assets/water-treatment.pptx" download><span class="ext">PPTX</span><span><strong>العرض التقديمي (PowerPoint)</strong><small>12 شريحة، تحميل مباشر</small></span></a>
-<a class="file" href="assets/explainer.mp4" download><span class="ext">MP4</span><span><strong>الفيديو التوضيحي</strong><small>تحميل مباشر</small></span></a></div></section>
+<a class="file" href="assets/water-treatment.pdf?v=20261202b" target="_blank" rel="noopener"><span class="ext">PDF</span><span><strong>العرض التقديمي (PDF)</strong><small>12 شريحة</small></span></a>
+<a class="file" href="assets/water-treatment.pptx?v=20261202b" download><span class="ext">PPTX</span><span><strong>العرض التقديمي (PowerPoint)</strong><small>12 شريحة، تحميل مباشر</small></span></a>
+<a class="file" href="assets/explainer.mp4?v=20261202b" download><span class="ext">MP4</span><span><strong>الفيديو التوضيحي</strong><small>تحميل مباشر</small></span></a></div></section>
 <section><h2>فريق العمل</h2><div class="team">
 <div class="m"><div><strong>كيرلس سامح</strong><small>تنسيق البحث وتصميم فيديو توضيحي للفكرة</small></div><span class="pct">٣٤٪</span></div>
 <div class="m"><div><strong>أبرام سامح</strong><small>بحث تطبيق معالجة المياه ومقارنة الطرق</small></div><span class="pct">٣٣٪</span></div>
@@ -196,7 +197,7 @@ else if(k==='<'){v.playbackRate=Math.max(.25,v.playbackRate-.25);sp.textContent=
 ui();upd();
 /* slides */
 var N=12,cur=0,si=$('si'),sc=$('sc'),th=$('th'),pv=$('pv'),nx=$('nx');
-function src(i){return 'assets/slides/s-'+(i+1<10?'0':'')+(i+1)+'.jpg'}
+function src(i){return 'assets/slides/s-'+(i+1<10?'0':'')+(i+1)+'.jpg?v=20261202b'}
 for(var i=0;i<N;i++){(function(i){var b=document.createElement('button');var im=new Image();im.loading='lazy';im.decoding='async';im.alt='الشريحة '+(i+1);im.src=src(i);b.appendChild(im);b.onclick=function(){go(i)};th.appendChild(b)})(i)}
 function go(i){if(i<0||i>=N)return;cur=i;si.src=src(i);si.alt='الشريحة '+(i+1);sc.textContent=(i+1)+' / '+N;pv.disabled=i===0;nx.disabled=i===N-1;
 [].forEach.call(th.children,function(c,j){c.className=j===i?'on':''});var c=th.children[i];th.scrollTo?th.scrollTo({left:c.offsetLeft-th.clientWidth/2+c.clientWidth/2,behavior:'smooth'}):0;
