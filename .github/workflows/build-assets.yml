@@ -12,38 +12,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update deck, PDF, slides and doctor name
+      - name: Version asset URLs
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
-          D="https://drive.google.com/uc?export=download&id="
-          curl -fsSL -o /tmp/d.pdf "${D}1SITt1a7mpaRRyIUB8mR3FTz9VXptICcu"
-          curl -fsSL -o /tmp/p.pptx "${D}1kzHp_kHLxXO5PYltutEi7wgnvgXwCHsp"
-          test "$(stat -c%s /tmp/d.pdf)" -eq 648128
-          test "$(stat -c%s /tmp/p.pptx)" -eq 93772
-          rm -f assets/slides/s-*.jpg
-          pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1280 -scale-to-y 720 /tmp/d.pdf assets/slides/s
-          test "$(ls assets/slides | wc -l)" -eq 12
-          cp /tmp/d.pdf assets/water-treatment.pdf
-          cp /tmp/p.pptx assets/water-treatment.pptx
           python3 - <<'PY'
+          import re
+          V = '20261202b'
           p = 'index.html'
           s = open(p, encoding='utf-8').read()
-          name = 'تحت إشراف: د. علياء محمد'
-          if name not in s:
-              a = 'يضم هذا الموقع الفيديو التوضيحي والعرض التقديمي كاملاً.</p></header>'
-              assert s.count(a) == 1
-              s = s.replace(a, 'يضم هذا الموقع الفيديو التوضيحي والعرض التقديمي كاملاً.</p><p><strong>' + name + '</strong></p></header>')
-              b = 'إعداد: أبرام سامح · بيشوي رمسيس · كيرلس سامح</footer>'
-              assert s.count(b) == 1
-              s = s.replace(b, 'إعداد: أبرام سامح · بيشوي رمسيس · كيرلس سامح<br>' + name + '</footer>')
-              open(p, 'w', encoding='utf-8').write(s)
+          s = re.sub(r'(assets/(?:water-treatment\.pdf|water-treatment\.pptx|explainer\.mp4|poster\.jpg|slides/s-01\.jpg))(\?v=\w+)?', lambda m: m.group(1) + '?v=' + V, s)
+          s = re.sub(r"(\.jpg)(\?v=\w+)?'\}", lambda m: m.group(1) + '?v=' + V + "'}", s)
+          s = re.sub(r'<!-- cache-bust [^>]*-->\n?', '', s)
+          s = s.replace('<head>', '<head>\n<!-- cache-bust ' + V + ' -->', 1)
+          open(p, 'w', encoding='utf-8').write(s)
           PY
+          grep -c "v=20261202b" index.html
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add -A assets index.html
-          git commit -m "Add doctor name to deck, PDF, slides and site" || echo "nothing to commit"
+          git add -A index.html
+          git commit -m "Version asset URLs to bypass cached slides" || echo "nothing to commit"
           git push
       - name: Trigger Pages build
         env:
